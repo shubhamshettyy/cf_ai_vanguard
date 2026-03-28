@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find D:ShubhamBuildcf_ai_vanguard -name *.sqlite -o -name *.db)"
+    ]
+  }
+}

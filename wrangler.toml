@@ -1,0 +1,48 @@
+name = "cf-ai-vanguard"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+account_id = "b563fb4dbc8aee7ca61a7db7f0072987"
+
+[[durable_objects.bindings]]
+name = "VAULT"
+class_name = "VaultDOv2"
+
+[[durable_objects.bindings]]
+name = "CHAT_AGENT"
+class_name = "VanguardChatAgent"
+
+[[durable_objects.bindings]]
+name = "MCP_PROXY"
+class_name = "VanguardMcpProxy"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["VaultDOv2"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["VanguardChatAgent", "VanguardMcpProxy"]
+
+# Workflows
+[[workflows]]
+name = "approval-workflow"
+binding = "APPROVAL_WORKFLOW"
+class_name = "ApprovalWorkflow"
+script_name = "cf-ai-vanguard"
+
+# Workers AI
+[ai]
+binding = "AI"
+
+# KV for session metadata
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "151402c18ef040708e59f167e422e063"  # We'll replace this in a moment
+
+[vars]
+SOFT_THRESHOLD = "0.05"
+HARD_LIMIT = "10.00"
+
+[dev]
+port = 8787
